@@ -1,0 +1,7 @@
+[Unit]
+Description=Iris: morning email digest
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ai-agents/mail-agent
+ExecStart=/usr/bin/python3 %h/ai-agents/mail-agent/pipeline/mail_digest.py

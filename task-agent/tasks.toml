@@ -1,0 +1,60 @@
+# Your tasks. Each [[task]] needs: name (lowercase-with-dashes), schedule, prompt.
+# Optional: title, tools (default: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch — no shell), enabled.
+#
+# Schedules: "daily 08:00" · "weekdays 07:30" · "weekly mon 09:00" · "weekly mon,thu 18:00"
+#            "monthly 1 10:00" · "every 6h" · "every 30m" (minimum 5m). Times are in config.toml's timezone.
+# Turn one task off without editing this file: touch state/task-<name>-off
+
+[[task]]
+name = "morning-briefing"
+title = "Buenos días"
+schedule = "weekdays 07:00"
+prompt = """
+Prepare my morning briefing:
+1. Today's weather in Medellín, Colombia (temperature range and chance of rain), one line.
+2. The 5 most important tech/AI news items of the last 24 hours, one line each, with the source link.
+3. One short, practical tip about Linux, Python or software architecture.
+"""
+
+[[task]]
+name = "trm"
+title = "Dólar hoy"
+schedule = "weekdays 08:30"
+prompt = """
+Find today's official TRM (Colombian pesos per US dollar) from the Superintendencia Financiera, Banco de la República
+or datos.gov.co.
+Tell me only if this is the first run (no PREVIOUS_NOTES.md) or if it moved 1% or more since the value in
+PREVIOUS_NOTES.md: one line with today's TRM, the change in pesos and %, and the date. Otherwise send nothing.
+Always write NOTES.md with today's TRM and its date.
+"""
+
+[[task]]
+name = "price-watch"
+title = "Precio vigilado"
+schedule = "daily 09:00"
+enabled = false                      # put the real product URL below, then set to true
+prompt = """
+Check the current price of this product: https://example.com/product
+Tell me only if it is the first run, or the price is lower than in PREVIOUS_NOTES.md, or it went out of stock:
+the price, the change, and the cheapest alternative from a reputable store (with links). Otherwise send nothing.
+Always write NOTES.md with today's price, the store and the date.
+"""
+
+[[task]]
+name = "weekly-topic"
+title = "Resumen semanal: agentes de IA"
+schedule = "weekly fri 17:00"
+prompt = """
+Summarize what happened this week around autonomous AI agents (new tools, releases, notable articles).
+Give me at most 6 bullets, each with why it matters for someone building personal agents, plus links.
+"""
+
+[[task]]
+name = "monthly-review"
+title = "Revisión del mes"
+schedule = "monthly 1 10:00"
+prompt = """
+It is the start of a new month. Give me a short checklist of personal admin worth doing this month in Colombia:
+tax or bank deadlines that usually fall this month, subscriptions worth reviewing, and one savings idea.
+Say clearly when something depends on my situation instead of guessing.
+"""

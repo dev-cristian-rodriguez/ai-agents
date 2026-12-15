@@ -1,0 +1,18 @@
+# Atlas — scheduled tasks agent settings. Secrets go in .env (see .env.example), never here.
+# The tasks themselves are in tasks.toml.
+
+timezone = "America/Bogota"          # schedules in tasks.toml are read in this timezone
+language = "Spanish"                 # results are written in this language
+
+[limits]
+max_per_pass = 2                     # tasks started in one pass; the rest wait for the next minute
+max_per_day = 10                     # safety cap on model spend
+# max_usd_per_day = 3.0              # optional: no new task starts once today's runs cost this much (from status.json)
+
+[jobs]
+attempts = 2                         # retries when a job ends without DELIVERY.json
+timeout_s = 1800                     # per attempt
+keep_days = 30                       # finished job folders older than this are deleted
+
+[llm]
+model = "claude-opus-5-5"

@@ -1,0 +1,9 @@
+[Unit]
+Description=Iris: digest every day at 07:30
+
+[Timer]
+OnCalendar=*-*-* 07:30 America/Bogota
+Persistent=true
+
+[Install]
+WantedBy=timers.target

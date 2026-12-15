@@ -1,0 +1,9 @@
+# Secrets and runtime data never go in the repo
+.env
+state/
+jobs/
+logs/
+inbox/
+outbox/
+__pycache__/
+*.pyc

@@ -1,0 +1,9 @@
+[Unit]
+Description=Nota: weekly summary on Sundays at 19:00 (Bogotá)
+
+[Timer]
+OnCalendar=Sun *-*-* 19:00 America/Bogota
+Persistent=true
+
+[Install]
+WantedBy=timers.target

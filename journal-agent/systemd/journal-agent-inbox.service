@@ -1,0 +1,8 @@
+[Unit]
+Description=Nota: save notes and answer questions
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ai-agents/journal-agent
+ExecStart=/usr/bin/python3 %h/ai-agents/journal-agent/pipeline/nota_inbox.py
+TimeoutStartSec=10min

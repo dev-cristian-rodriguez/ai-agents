@@ -1,0 +1,21 @@
+# Relay — one Telegram bot for every personal agent, plus voice notes. Secrets go in .env, never here.
+# The agents behind it need [inbox] source = "relay" in their own config.toml, and the same bot token in their .env.
+
+[relay]
+ui_language = "es"                   # Relay's own messages (/help, voice notices): "es" or "en"
+
+[routes]                             # folders of the agents, relative to this one; a missing one is skipped
+remi = "../reminder-agent"
+nota = "../journal-agent"
+lector = "../readlater-agent"
+
+[voice]
+engine = "faster-whisper"            # "faster-whisper" (local, free), "command", or "none"
+model = "small"                      # faster-whisper: tiny, base, small, medium...
+language = "es"                      # "" = detect
+max_minutes = 5
+# command = "/opt/whisper.cpp/main -m /opt/models/ggml-small.bin -l es -nt -f {file}"   # engine = "command"
+
+[llm]                                # only for routing free text: one tiny call per message
+model = "claude-opus-5-5"
+effort = "low"

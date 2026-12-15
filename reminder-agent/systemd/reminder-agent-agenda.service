@@ -1,0 +1,7 @@
+[Unit]
+Description=Remi: today's agenda
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ai-agents/reminder-agent
+ExecStart=/usr/bin/python3 %h/ai-agents/reminder-agent/pipeline/remi_agenda.py

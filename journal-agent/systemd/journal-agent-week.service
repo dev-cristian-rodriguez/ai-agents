@@ -1,0 +1,7 @@
+[Unit]
+Description=Nota: weekly summary
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ai-agents/journal-agent
+ExecStart=/usr/bin/python3 %h/ai-agents/journal-agent/pipeline/nota_week.py

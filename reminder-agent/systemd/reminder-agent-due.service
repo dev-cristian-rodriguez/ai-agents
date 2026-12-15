@@ -1,0 +1,8 @@
+[Unit]
+Description=Remi: send due reminders
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ai-agents/reminder-agent
+ExecStart=/usr/bin/python3 %h/ai-agents/reminder-agent/pipeline/remi_due.py
+TimeoutStartSec=5min

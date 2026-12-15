@@ -1,0 +1,10 @@
+[Unit]
+Description=Lector: inbox every minute (Relay also wakes it up right away)
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

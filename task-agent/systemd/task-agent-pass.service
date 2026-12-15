@@ -1,0 +1,9 @@
+[Unit]
+Description=Atlas: run due scheduled tasks
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ai-agents/task-agent
+ExecStart=/usr/bin/python3 %h/ai-agents/task-agent/pipeline/task_pass.py
+# Jobs can take a while; the pass lock keeps the next minute from starting a second copy.
+TimeoutStartSec=3h

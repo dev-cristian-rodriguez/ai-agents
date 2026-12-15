@@ -1,0 +1,27 @@
+# Iris — mail agent settings. Secrets go in .env (see .env.example), never here.
+
+[mail]
+imap_host = "imap.gmail.com"
+folder = "INBOX"
+drafts_folder = "[Gmail]/Drafts"     # "[Gmail]/Borradores" if your Gmail is in Spanish; "Drafts" elsewhere
+max_per_pass = 25
+# from = "me@example.com"            # defaults to IMAP_USER
+
+[rules]
+language = "Spanish"
+about_me = "Software developer. Works remotely."
+vip = []                             # e.g. ["boss@company.com", "mom@example.com"]
+ignore = []                          # senders or domains skipped without a model call, e.g. ["noreply@shop.com", "news.example.com"]
+
+[alerts]
+max_per_hour = 6
+
+[llm]
+model = "claude-opus-5-5"
+effort = "low"
+
+[bills]
+to_remi = true                       # bills with a due date become reminders in Remi (needs reminder-agent next to this folder)
+remi_folder = "../reminder-agent"
+days_before = 1                      # the reminder goes off this many days before the due date...
+time = "09:00"                       # ...at this time (Remi's time zone)

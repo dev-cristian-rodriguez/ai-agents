@@ -1,0 +1,14 @@
+# Lector — read-later agent settings. Secrets go in .env (see .env.example), never here.
+
+[lector]
+language = "Spanish"                 # language of the summaries
+ui_language = "es"                   # fixed messages: "es" or "en"
+about_me = "Software developer (Go, React). Builds AI agents. Lives in Colombia."   # used to rate what's worth reading
+weekend_picks = 3
+
+[inbox]
+source = "telegram"                  # "relay" when relay-agent reads the bot for every agent
+
+[llm]
+model = "claude-opus-5-5"
+effort = "low"

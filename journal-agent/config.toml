@@ -1,0 +1,14 @@
+# Nota — journal and memory agent settings. Secrets go in .env (see .env.example), never here.
+
+[nota]
+timezone = "America/Bogota"
+language = "Spanish"                 # language of answers and summaries
+ui_language = "es"                   # fixed messages: "es" or "en"
+ask_days = 365                       # how far back /buscar looks
+
+[inbox]
+source = "telegram"                  # "relay" when relay-agent reads the bot for every agent
+
+[llm]
+model = "claude-opus-5-5"
+effort = "low"

@@ -1,0 +1,8 @@
+[Unit]
+Description=Iris: read and triage new email
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ai-agents/mail-agent
+ExecStart=/usr/bin/python3 %h/ai-agents/mail-agent/pipeline/mail_pass.py
+TimeoutStartSec=15min

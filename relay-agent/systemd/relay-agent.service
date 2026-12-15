@@ -1,0 +1,13 @@
+[Unit]
+Description=Relay: one Telegram bot and voice notes for every personal agent
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/ai-agents/relay-agent
+ExecStart=/usr/bin/python3 %h/ai-agents/relay-agent/pipeline/relay.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

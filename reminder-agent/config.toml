@@ -1,0 +1,16 @@
+# Remi — reminder agent settings. Secrets go in .env (see .env.example), never here.
+
+[remi]
+timezone = "America/Bogota"      # any IANA name, e.g. "Europe/Madrid"
+language = "Spanish"             # language of the confirmations the model writes
+ui_language = "es"               # fixed messages (/list, /help, errors): "es" or "en"
+late_after_min = 10              # a reminder sent more than this after its time is marked "(late)"
+nudge_after_min = 0              # >0: one extra nudge if a one-off reminder isn't /done after N minutes; 0 = off
+yearly_heads_up_days = 1         # birthdays and other yearly reminders: a heads-up N days before; 0 = off
+
+[inbox]
+source = "telegram"              # "relay" when relay-agent reads the bot for every agent
+
+[llm]
+model = "claude-opus-5-5"
+effort = "low"

@@ -1,0 +1,9 @@
+[Unit]
+Description=Remi: agenda every day at 07:00
+
+[Timer]
+OnCalendar=*-*-* 07:00 America/Bogota
+Persistent=true
+
+[Install]
+WantedBy=timers.target

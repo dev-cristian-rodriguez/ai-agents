@@ -1,0 +1,8 @@
+[Unit]
+Description=Lector: summarize the links you send
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ai-agents/readlater-agent
+ExecStart=/usr/bin/python3 %h/ai-agents/readlater-agent/pipeline/lector_inbox.py
+TimeoutStartSec=10min

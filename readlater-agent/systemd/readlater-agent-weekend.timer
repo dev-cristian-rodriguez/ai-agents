@@ -1,0 +1,9 @@
+[Unit]
+Description=Lector: reading pick on Saturdays at 10:00 (Bogotá)
+
+[Timer]
+OnCalendar=Sat *-*-* 10:00 America/Bogota
+Persistent=true
+
+[Install]
+WantedBy=timers.target
